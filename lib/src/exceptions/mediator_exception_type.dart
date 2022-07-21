@@ -1,0 +1,1 @@
+enum MediatorExceptionType { duplicateRequestHandler, notRegistered }

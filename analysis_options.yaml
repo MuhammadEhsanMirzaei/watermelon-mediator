@@ -2,3 +2,19 @@ include: package:flutter_lints/flutter.yaml
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
+
+
+linter:
+  rules:
+    always_put_control_body_on_new_line: true
+    avoid_renaming_method_parameters: true
+    avoid_slow_async_io: true
+    prefer_adjacent_string_concatenation: true
+    package_api_docs: true
+    prefer_foreach: true
+    prefer_single_quotes: true
+    sort_constructors_first: true
+    omit_local_variable_types: true
+    prefer_relative_imports: true
+    always_use_package_imports: false
+    sort_pub_dependencies: false

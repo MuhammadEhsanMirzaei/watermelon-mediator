@@ -1,0 +1,1 @@
+enum RegisterType { request, notification }

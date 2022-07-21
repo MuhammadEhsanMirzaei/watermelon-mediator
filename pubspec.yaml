@@ -1,5 +1,5 @@
-name: watermelon_meditor
-description: A new Flutter package project.
+name: watermelon_mediator
+description: A pure dart package to use the Mediator design pattern in all dart projects, specially flutter mobile apps.
 version: 0.0.1
 homepage:
 
