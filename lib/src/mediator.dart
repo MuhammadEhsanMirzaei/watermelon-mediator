@@ -16,7 +16,7 @@ class Mediator {
 
   final _requestHandlerCast = RequestHandlerManager();
 
-  /// This method manages notifications or request sets.
+  /// The register method has to register a type [RequestModel] and the type handler [RequestHandler].
   void register<TRequest extends RequestModel,
           THandler extends RequestHandler<dynamic, dynamic>>(
       InstanceBuilderCallback<THandler> handler, RegisterType registerType) {
@@ -28,6 +28,7 @@ class Mediator {
         }
       case RegisterType.notification:
         {
+          _requestHandlerCast.setHandler<TRequest, THandler>(handler);
           break;
         }
     }
@@ -35,14 +36,18 @@ class Mediator {
 
   /// This method calls the synchronous [RequestHandler] for
   /// the [RequestModel].
+  /// With only passing [RequestModel], to this method, the finding
+  /// and calling the handler is on this method.
   R push<T extends RequestModel, R>(T request) {
     final requestHandler = _requestHandlerCast.getHandler<T>();
     final response = requestHandler.handle(request);
     return response;
   }
 
-  /// This method calls the Asynchronous [RequestHandler] for
-  /// the [RequestModel].
+  /// This method calls the related Asynchronous [RequestHandler]
+  /// handle method of the [RequestModel].
+  /// With only passing [RequestModel], to this method, the finding
+  /// and calling the handler is on this method.
   Future<TResponse> pushAsync<TRequest extends RequestModel, TResponse>(
       TRequest request) async {
     final requestHandler = _requestHandlerCast.getHandler<TRequest>();
@@ -51,10 +56,16 @@ class Mediator {
   }
 
   /// This method calls the completer method, and the functionality
-  /// is the same as [pushAsync], but it is cancelable and doesn't
-  /// need to call [requestCompleter] if is canceled.
+  /// is the same as [pushAsync], but it is cancelable, for more info
+  /// read about Cancel Activity pattern.
   ///
   /// It returns [CancelRequest], which allows it to cancel the request.
+  /// So, if you want to stop listening for any reason, you call the
+  /// cancel method.
+  ///
+  /// Assume you should ignore an API result depending on a condition
+  /// status, with calling cancel, the API response never returns to
+  /// your logic part.
   CancelRequest
       pushCompleter<TRequest extends RequestModel<TResponse>, TResponse>(
           TRequest request,

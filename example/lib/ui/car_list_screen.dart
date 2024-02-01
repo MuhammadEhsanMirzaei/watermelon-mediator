@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../application/example_state_manager.dart';
+import '../application/car/car_state_manager.dart';
 import '../domain/entities/car.dart';
 
 class CarListScreen extends StatefulWidget {
@@ -11,7 +11,7 @@ class CarListScreen extends StatefulWidget {
 }
 
 class _CarListScreenState extends State<CarListScreen> {
-  final stateManager = ExampleSateManager();
+  final stateManager = CarSateManager();
   final textFieldController = TextEditingController();
   List<Car> cars = [];
   var loading = false;
@@ -25,11 +25,11 @@ class _CarListScreenState extends State<CarListScreen> {
           children: [
             cars.isEmpty
                 ? const SizedBox(
-                    height: 200.0,
+                    height: 400.0,
                     width: 350.0,
                   )
                 : SizedBox(
-                    height: 200.0,
+                    height: 400.0,
                     width: 350.0,
                     child: ListView.builder(
                       itemCount: cars.length,

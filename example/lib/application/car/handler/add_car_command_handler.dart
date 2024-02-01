@@ -1,8 +1,9 @@
 import 'package:watermelon_mediator/watermelon_mediator.dart';
 
-import '../../../domain/use_case/car/add_car_command.dart';
-import '../../data_base/mock_up_data.dart';
+import '../../../infrastructure/data_base/mock_up_data.dart';
+import '../query/add_car_command.dart';
 
+@MediatSHandler(requestName: 'AddCarRequest')
 class AddCarCommandHandler implements RequestHandler<AddCarCommand, void> {
   final mockCars = MockUpData();
 
