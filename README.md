@@ -1,39 +1,89 @@
-<!-- 
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# Intro
+This is a 'Make it easy' package that makes your code style easy and 
+more readable and make your code more clean.
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/guides/libraries/writing-package-pages). 
+It combines the Mediator design pattern, Single Responsibility principle, 
+and CQRS pattern.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-library-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/developing-packages). 
--->
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+## How to use?
 
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder. 
+For example, in your state manager or, any part of your 
+architect that you want to call a service or a logic,  
+you can import `watermelon_mediator` package. By passing the request
+model to it, it finds the handler automatically and pass result to it 
+to you.
 
 ```dart
-const like = 'sample';
+class ExampleSateManager {
+  final _mediator = Mediator();
+
+  Future<List<Example>> getExampleList() async {
+    final query = GetExampleListQuery(pageIndex: 0, orderNum: 2);
+    final exampleResponse =
+        await _mediator.pushAsync<GetExampleListQuery, GetExampleListResponse>(query);
+    return exampleResponse.examples;
+  }
+
+  void addCar(String name) {
+    final example = Example(name: name);
+    final command = AddExampleCommand(example: example);
+    _mediator.push(command);
+  }
+}
 ```
 
-## Additional information
+## How config it?
 
-TODO: Tell users more about the package: where to find more information, how to 
-contribute to the package, how to file issues, what response they can expect 
-from the package authors, and more.
+```dart
+@MediatSRequest(requestName: 'AddCarRequest')
+class AddExampleCommand implements RequestModel<void> {
+  AddExampleCommand({required this.data});
+
+  final Data data;
+}
+```
+`RequestModel` model is part of a package that lets the package know 
+that the example class is a 'Request' type.
+Request types are like event parmeters that are able to carry data.
+
+```dart
+@MediatSHandler(requestName: 'AddExampleRequest')
+class AddExampleHandler implements RequestHandler<AddExampleCommand, void> {
+  final mockCars = MockUpData();
+
+  @override
+  void handle(AddExampleCommand request) {
+    // You don't need to write here if you don't
+    // need a synchronous methods.
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> handleAsync(AddExampleCommand request) {
+    // You don't need to write here if you don't
+    // need a asynchronous methods.
+    throw UnimplementedError();
+  }
+}
+
+```
+
+`RequestHandler` accept a generic type, one for `RequestModel` and 
+another one for ResponseModel.
+You are free to create a custom ResponseModel to 
+have more clean code.
+Your handler class offers two 'handle' methods, one 
+for synchronous and one for asynchronous. Logically, if 
+you use one, you should leave the other.
+
+At the end you should add
+```dart
+RequestsRegister();
+```
+at top of the `runApp(...);` method in your `main.dart` class, and then 
+run this command 
+```command
+dart run watermelon_mediator -path [WRITE THE SAVE LOCATION OF RequestsRegister() PATH]
+```
+If can remove -path argument, it generate in lib.
