@@ -1,37 +1,26 @@
+
 # Intro
-This is a 'Make it easy' package that makes your code style easy and 
+This is a 'Make to it easy' package that makes your code style easy and 
 more readable and make your code more clean.
 
 It combines the Mediator design pattern, Single Responsibility principle, 
 and CQRS pattern.
 
-
-## How to use?
-
-For example, in your state manager or, any part of your 
-architect that you want to call a service or a logic,  
-you can import `watermelon_mediator` package. By passing the request
-model to it, it finds the handler automatically and pass result to it 
-to you.
+## How to make it easy?
 
 ```dart
-class ExampleSateManager {
-  final _mediator = Mediator();
-
-  Future<List<Example>> getExampleList() async {
-    final query = GetExampleListQuery(pageIndex: 0, orderNum: 2);
-    final exampleResponse =
-        await _mediator.pushAsync<GetExampleListQuery, GetExampleListResponse>(query);
-    return exampleResponse.examples;
-  }
-
-  void addCar(String name) {
-    final example = Example(name: name);
-    final command = AddExampleCommand(example: example);
-    _mediator.push(command);
-  }
-}
+final query = ExampleQuery();
+final response = await _mediator.pushAsync<ExampleQuery, ExampleResponse>(query);  
+// Or ExampleCommand, this naming back to you
+// about how do you want to us Command and 
+// Query pattern
 ```
+
+Assume you have a considerable amount of logic, and you should create
+an instance from all of them one by one and import and use.
+The above line sits instead of all of those imports and names.
+You make a 'Query' that can pass your data and let the Mediator handle
+the rest.
 
 ## How config it?
 
@@ -87,3 +76,30 @@ run this command
 dart run watermelon_mediator -path [WRITE THE SAVE LOCATION OF RequestsRegister() PATH]
 ```
 If can remove -path argument, it generate in lib.
+
+## How to use?
+
+For example, in your state manager or, any part of your 
+architect that you want to call a service or logic, and 
+you can import `watermelon_mediator` package. By passing 
+the request model to it, it finds the handler automatically 
+and pass result to it to you.
+
+```dart
+class ExampleSateManager {
+  final _mediator = Mediator();
+
+  Future<List<Example>> getExampleList() async {
+    final query = GetExampleListQuery(pageIndex: 0, orderNum: 2);
+    final exampleResponse =
+        await _mediator.pushAsync<GetExampleListQuery, GetExampleListResponse>(query);
+    return exampleResponse.examples;
+  }
+
+  void addCar(String name) {
+    final example = Example(name: name);
+    final command = AddExampleCommand(example: example);
+    _mediator.push(command);
+  }
+}
+```
