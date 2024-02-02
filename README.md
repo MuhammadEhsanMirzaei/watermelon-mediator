@@ -45,7 +45,7 @@ Mediator instance handles the rest.
 ### logic implementation?
 
 If you go above and check the without Meditor example code again, you 
-see most of the time, you have data to pass.Now, let us use this data 
+see most of the time, you have data to pass. Now, let us use this data 
 model class as a key:
 
 ```dart
@@ -62,9 +62,10 @@ In summary, you followed those design patterns like this:
 1- Meditor for having a central instance manager between layers or the 
 whole app.
 
-2- Command and Query by setting the purpose for your task. Is this request
-to Meditor the same as writing? for example, `createUserCommand(),` or is 
-it reading? by this example `readUserInfoQuery() `?
+2- Command and Query by setting the purpose for your application task.
+The request in Meditor the same as writing, by naming like this, 
+`createUserCommand(),` and it is same as reading? by naming like this 
+`readUserInfoQuery() `. A pattern to follow.
 
 3- Single Responsibility for forcing each Request to Meditor(Command or 
 Query / Write or Read) has only one business task to handle.
