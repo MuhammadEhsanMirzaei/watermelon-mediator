@@ -1,64 +1,143 @@
 
 # Intro
-This is a 'Make to it easy' package that makes your code style easy and 
-more readable and make your code more clean.
+This is a 'Make it easy' package that makes your code style easy and 
+more readable and make your code highly clean.
 
 It combines the Mediator design pattern, Single Responsibility principle, 
 and CQRS pattern.
 
-## How to make it easy?
+## Read First
+
+Let me explain with an example.
+You have a multi-layer project.
+Layer A needs to use some services from layer B.
+Each service has an implementation logic.
+So, you are forced to create an instance or use a Dependency Injection
+to call the instance logic method of Layer B in Layer A.
+
+Example:
+Layer A
+```dart
+user.getDate();
+user.getName(userId);
+car.getNameListBy(filter);
+.
+.
+.
+```
+
+Cons: You should import multiple instances for each logic.
+
+I explain what Watermelon Mediator does, and then I compare, for example,
+
+With Watermelon Mediator...
+First, you separate logic into a single responsibility, one class-one 
+task.
+(In Layer B) Then, you register it in Meditor to let Meditor know
+about this task.
+In the end, you call the Watermelon Mediator instance 
+```_mediator.push(..) ``` in place you need it (In Layer A ), and the 
+Mediator instance handles the rest.
+
+### ( You ask Maybe) How does the 'push method' recognize the related
+### logic implementation?
+
+If you go above and check the without Meditor example code again, you 
+see most of the time, you have data to pass.Now, let us use this data 
+model class as a key:
+
+```dart
+final createUserCommand = createUserCommand(name, age);
+_mediator.push(createUserCommand)
+ ```
+The Watermelon Mediator has a register method to let the Meditor find 
+the relation between 'createUserCommand' and its implementation.
+
+
+
+In summary, you followed those design patterns like this:
+
+1- Meditor for having a central instance manager between layers or the 
+whole app.
+
+2- Command and Query by setting the purpose for your task. Is this request
+to Meditor the same as writing? for example, `createUserCommand(),` or is 
+it reading? by this example `readUserInfoQuery() `?
+
+3- Single Responsibility for forcing each Request to Meditor(Command or 
+Query / Write or Read) has only one business task to handle.
+
+**All three above make your code easy to read, maintain, and expand.**
+
+# Implementation
+
+## Install
+
+In the command line:
+
+`flutter pub add watermelon_mediator`
+
+or in pubspec.yaml:
+
+`
+dependencies:
+  watermelon_mediator: ^0.0.1
+`
+
+## Main parts
+
+The package has four main parts:
+
+1- Meditor Instance
+2- Request
+3- Request Handler
+4- Relate Request to Request Handle
+
+## How to make it easy?(Meditor Instance)
 
 ```dart
 final query = ExampleQuery();
 final response = await _mediator.pushAsync<ExampleQuery, ExampleResponse>(query);  
 // Or ExampleCommand, this naming back to you
-// about how do you want to use Command and 
-// Query pattern
+// about how you want to use Command and 
+// Query pattern depends on your business logic
 ```
 
-Assume you have a considerable amount of logic, and you should create
-an instance from all of them one by one and import and use.
-The above line sits instead of all of those imports and names.
-You make a 'Query' that can pass your data and let the Mediator handle
-the rest.
-
-## How config it?
+## How config it?(Request & Request Handler)
 
 ```dart
-@MediatSRequest(requestName: 'AddCarRequest')
 class AddExampleCommand implements RequestModel<void> {
   AddExampleCommand({required this.data});
 
   final Data data;
 }
 ```
-`RequestModel` model is part of a package that lets the package know 
-that the example class is a 'Request' type.
-Request types are like event parmeters that are able to carry data.
+The `RequestModel` model is part of a package that lets the package know 
+that the example class is a 'Request' type.(The key for recognizing)
+Request types are like event parameters that can carry data.
 
 ```dart
-@MediatSHandler(requestName: 'AddExampleRequest')
-class AddExampleHandler implements RequestHandler<AddExampleCommand, void> {
+class AddExampleCommandHandler implements RequestHandler<AddExampleCommand, void> {
   final mockCars = MockUpData();
 
   @override
   void handle(AddExampleCommand request) {
     // You don't need to write here if you don't
-    // need a synchronous methods.
+    // need a synchronous method.
     throw UnimplementedError();
   }
 
   @override
   Future<void> handleAsync(AddExampleCommand request) {
     // You don't need to write here if you don't
-    // need a asynchronous methods.
+    // need an asynchronous method.
     throw UnimplementedError();
   }
 }
 
 ```
 
-`RequestHandler` accept a generic type, one for `RequestModel` and 
+`RequestHandler` accepts a generic type, one for `RequestModel` and 
 another one for ResponseModel.
 You are free to create a custom ResponseModel to 
 have more clean code.
@@ -66,40 +145,63 @@ Your handler class offers two 'handle' methods, one
 for synchronous and one for asynchronous. Logically, if 
 you use one, you should leave the other.
 
-At the end you should add
+
+## Register(Relate Request to Request Handle)
+
+```dart
+@MediatSRequest(requestName: 'AddCarRequest')
+class AddExampleCommand...
+```
+
+```dart
+@MediatSHandler(requestName: 'AddCarRequest')
+class AddExampleCommandHandler...
+```
+
+The above annotation `@MediatSRequest` lets WaterMelon Meditor know 
+we have a request type with this key: "requestName".
+
+We use the same requestName for Handler, too, so Meditor Register
+request and request handler with exact "requestName".
+**Remember, "requestName" should be unique in the whole app for each**
+**request to Meditor.**
+
+At the end, you should add
 ```dart
 RequestsRegister();
 ```
-at top of the `runApp(...);` method in your `main.dart` class, and then 
-run this command 
+at the top of the `runApp(...);` method in your `main.dart` class, and 
+then run this command 
 ```command
 dart run watermelon_mediator -path [WRITE THE SAVE LOCATION OF RequestsRegister() PATH]
 ```
-If can remove -path argument, it generate in lib.
+You can remove the -path argument; it generates the `RequestsRegister` 
+class in the lib directory.
 
-## How to use?
+## How to use(Example)?
 
-For example, in your state manager or, any part of your 
-architect that you want to call a service or logic, and 
+For example, in your state manager or any part of your 
+architect that you want to call a service or logic,  
 you can import `watermelon_mediator` package. By passing 
 the request model to it, it finds the handler automatically 
-and pass result to it to you.
+and pass the result to it to you.
 
 ```dart
-class ExampleSateManager {
+class CarSateManager {
   final _mediator = Mediator();
 
-  Future<List<Example>> getExampleList() async {
-    final query = GetExampleListQuery(pageIndex: 0, orderNum: 2);
-    final exampleResponse =
-        await _mediator.pushAsync<GetExampleListQuery, GetExampleListResponse>(query);
-    return exampleResponse.examples;
+  Future<List<Car>> getCarList() async {
+    final query = CarListQuery(pageIndex: 0, orderNum: 2);
+    final response =
+        await _mediator.pushAsync<CarListQuery, CarListResponse>(query);
+    return response.cars;
   }
 
   void addCar(String name) {
-    final example = Example(name: name);
-    final command = AddExampleCommand(example: example);
-    _mediator.push(command);
+    final command = AddCarCommand(car: car);
+    _mediator.push(car);
   }
 }
 ```
+
+**Make it easy**
