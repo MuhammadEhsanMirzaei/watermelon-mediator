@@ -6,6 +6,7 @@ class ManageFile {
 
   Future lookup() async {
     await _lookExistAddress('lib');
+    existAddress.add('lib/');
     await _lookDartFiles();
   }
 
@@ -24,7 +25,6 @@ class ManageFile {
   Future<void> _lookExistAddress(String mainAddress) async {
     final streamDir = Directory(mainAddress).list();
     final dir = await streamDir.toList();
-
     for (var element in dir) {
       if (!element.uri.path.contains('.')) {
         existAddress.add(element.uri.path);
