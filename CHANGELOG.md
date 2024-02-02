@@ -1,3 +1,3 @@
-## 0.0.3
+## 0.0.4
 
-* Fix genrator miss lib folder
+* Fix 'class' name conflict in annotation
