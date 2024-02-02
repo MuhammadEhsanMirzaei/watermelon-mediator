@@ -28,13 +28,15 @@ car.getNameListBy(filter);
 
 Cons: You should import multiple instances for each logic.
 
-I explain what Watermelon Mediator does, and then I compare, for example,
 
 With Watermelon Mediator...
+
 First, you separate logic into a single responsibility, one class-one 
-task.
-(In Layer B) Then, you register it in Meditor to let Meditor know
+task(In Layer B).
+
+Then, you register it in Meditor to let Meditor know
 about this task.
+
 In the end, you call the Watermelon Mediator instance 
 ```_mediator.push(..) ``` in place you need it (In Layer A ), and the 
 Mediator instance handles the rest.
