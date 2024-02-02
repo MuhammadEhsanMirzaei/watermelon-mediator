@@ -42,8 +42,13 @@ class ManageLine {
 
   String _findClassName(List<String> lines) {
     for (var line in lines) {
-      if (line.contains('class')) {
-        final className = line.split(' ')[1];
+      final isContainClass = line.contains(' class ');
+      final isContainClassAtFirst =
+          line.contains('class ') && line.split(' ').first == 'class';
+      if (isContainClass || isContainClassAtFirst) {
+        final lineSplitted = line.split(' ');
+        final classIndex = lineSplitted.indexOf('class');
+        final className = lineSplitted[classIndex + 1];
 
         return className;
       }
