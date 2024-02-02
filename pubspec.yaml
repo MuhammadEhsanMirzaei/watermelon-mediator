@@ -1,7 +1,7 @@
 name: watermelon_mediator
 description: A pure dart package to use the Mediator design pattern in all dart projects, specially flutter mobile apps.
 version: 0.0.2
-homepage: watermelon.goldcherry.app
+homepage: https://goldcherry.app
 
 environment:
   sdk: ^3.1.5
