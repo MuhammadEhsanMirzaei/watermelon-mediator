@@ -18,8 +18,8 @@ to call the instance logic method of Layer B in Layer A.
 Example:
 Layer A
 ```dart
-user.getDate();
-user.getName(userId);
+car.getDate();
+car.getName(carId);
 car.getNameListBy(filter);
 .
 .
@@ -49,11 +49,11 @@ see most of the time, you have data to pass. Now, let us use this data
 model class as a key:
 
 ```dart
-final createUserCommand = createUserCommand(name, age);
-_mediator.push(createUserCommand)
+final createCarCommand = createCarCommand(name, age);
+_mediator.push(createCarCommand)
  ```
 The Watermelon Mediator has a register method to let the Meditor find 
-the relation between 'createUserCommand' and its implementation.
+the relation between 'createCarCommand' and its implementation.
 
 
 
@@ -64,8 +64,8 @@ whole app.
 
 2- Command and Query by setting the purpose for your application task.
 The request in Meditor the same as writing, by naming like this, 
-`createUserCommand(),` and it is same as reading by naming like this 
-`readUserInfoQuery() `. A pattern to follow.
+`createCarCommand(),` and it is same as reading by naming like this 
+`readCarInfoQuery() `. A pattern to follow.
 
 3- Single Responsibility for forcing each Request to Meditor(Command or 
 Query / Write or Read) has only one business task to handle.
@@ -124,7 +124,7 @@ Request types are like event parameters that can carry data.
 
 **Below part is your task handler and purpose business logic part,**
 **which you should write the logic that is related to the purpose;**
-**for example, add a user**
+**for example, add a car**
 
 ```dart
 class AddExampleCommandHandler implements RequestHandler<AddExampleCommand, void> {
