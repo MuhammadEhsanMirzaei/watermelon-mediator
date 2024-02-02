@@ -1,3 +1,3 @@
-## 0.0.2
+## 0.0.3
 
-* This version include update MD file and improvement of package usage description
+* Fix genrator miss lib folder
