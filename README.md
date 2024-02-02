@@ -64,7 +64,7 @@ whole app.
 
 2- Command and Query by setting the purpose for your application task.
 The request in Meditor the same as writing, by naming like this, 
-`createUserCommand(),` and it is same as reading? by naming like this 
+`createUserCommand(),` and it is same as reading by naming like this 
 `readUserInfoQuery() `. A pattern to follow.
 
 3- Single Responsibility for forcing each Request to Meditor(Command or 
