@@ -12,7 +12,7 @@ and CQRS pattern.
 final query = ExampleQuery();
 final response = await _mediator.pushAsync<ExampleQuery, ExampleResponse>(query);  
 // Or ExampleCommand, this naming back to you
-// about how do you want to us Command and 
+// about how do you want to use Command and 
 // Query pattern
 ```
 
