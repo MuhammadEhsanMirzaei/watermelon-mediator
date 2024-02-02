@@ -91,10 +91,13 @@ dependencies:
 
 The package has four main parts:
 
-1- Meditor Instance
-2- Request
-3- Request Handler
-4- Relate Request to Request Handle
+**1- Meditor Instance**
+
+**2- Request**
+
+**3- Request Handler**
+
+**4- Relate Request to Request Handle**
 
 ## How to make it easy?(Meditor Instance)
 
@@ -116,8 +119,12 @@ class AddExampleCommand implements RequestModel<void> {
 }
 ```
 The `RequestModel` model is part of a package that lets the package know 
-that the example class is a 'Request' type.(The key for recognizing)
+that the example class is a 'Request' type(The key for recognizing).
 Request types are like event parameters that can carry data.
+
+**Below part is your task handler and purpose business logic part,**
+**which you should write the logic that is related to the purpose;**
+**for example, add a user**
 
 ```dart
 class AddExampleCommandHandler implements RequestHandler<AddExampleCommand, void> {
@@ -166,6 +173,7 @@ we have a request type with this key: "requestName".
 
 We use the same requestName for Handler, too, so Meditor Register
 request and request handler with exact "requestName".
+
 **Remember, "requestName" should be unique in the whole app for each**
 **request to Meditor.**
 
