@@ -8,9 +8,9 @@ and CQRS pattern.
 
 ##
 
-For complete explanation and learning of design patterns that used in 
-this package
-[Open this link]https://medium.com/@mr.muhammadehsan/list/flutter-54cee0b84d26
+**For complete explanation and learning of design patterns that used in 
+this package 
+[Open this link](https://medium.com/@mr.muhammadehsan/list/flutter-54cee0b84d26)**
 
 ## Read First
 
@@ -192,7 +192,7 @@ then run this command
 ```command
 dart run watermelon_mediator -path [WRITE THE SAVE LOCATION OF RequestsRegister() PATH]
 ```
-Write your path like this: lib/domain/watermelon_mediator
+> Write your path like this: lib/domain/watermelon_mediator
 
 You can remove the -path argument; it generates the `RequestsRegister` 
 class in the lib directory.
