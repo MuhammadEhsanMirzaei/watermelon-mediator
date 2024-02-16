@@ -12,6 +12,8 @@ and CQRS pattern.
 this package 
 [Open this link](https://medium.com/@mr.muhammadehsan/list/flutter-54cee0b84d26)**
 
+![Water Melon Mediator Logo](/assets/images/water_melon_logo.jpg)
+
 ## Read First
 
 Let me explain with an example.
