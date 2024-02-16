@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'application/requests_register/requests_register.dart';
 import 'ui/car_list_screen.dart';
 
-Future<void> main() async {
+void main() {
   RequestsRegister();
   runApp(const MyApp());
 }
