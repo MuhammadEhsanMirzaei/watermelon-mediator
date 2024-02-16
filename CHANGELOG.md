@@ -1,3 +1,3 @@
-## 0.0.4
+## 0.0.5
 
-* Fix 'class' name conflict in annotation
+* Add medium link at readme and remove dependency to flutter.
