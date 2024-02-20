@@ -37,13 +37,13 @@ class RequestHandlerManager {
   /// map storage and checks if there is an instance of  [RequestHandler]
   /// from before, then returns that. If not, creates a new instance by
   /// the builder and return that.
-  RequestHandler getHandler<TRequest>() {
-    if (!_handlerMap.containsKey(TRequest.toString())) {
+  RequestHandler getHandler(Type type) {
+    if (!_handlerMap.containsKey(type.toString())) {
       throw MediatorException(MediatorExceptionType.notRegistered,
           'There is no registered handler.');
     }
     final instanceBuilder =
-        _handlerMap[TRequest.toString()]! as InstanceBuilder<RequestHandler>;
+        _handlerMap[type.toString()]! as InstanceBuilder<RequestHandler>;
     instanceBuilder.dependency ??= instanceBuilder.builder();
     final requestHandler = instanceBuilder.dependency as RequestHandler;
     return requestHandler;
