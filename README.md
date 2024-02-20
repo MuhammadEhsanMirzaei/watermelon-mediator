@@ -12,7 +12,7 @@ and CQRS pattern.
 this package 
 [Open this link](https://medium.com/@mr.muhammadehsan/list/flutter-54cee0b84d26)**
 
-![Water Melon Mediator Logo](/assets/images/water_melon_logo.jpg)
+![Water Melon Mediator Logo](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*M8g3cXJ0AAU27kM2j6QaBg.jpeg)
 
 ## Read First
 
