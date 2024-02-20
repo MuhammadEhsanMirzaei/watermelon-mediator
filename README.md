@@ -111,7 +111,7 @@ The package has four main parts:
 
 ```dart
 final query = ExampleQuery();
-final response = await _mediator.pushAsync<ExampleQuery, ExampleResponse>(query);  
+final response = await _mediator.pushAsync(query);  
 // Or ExampleCommand, this naming back to you
 // about how you want to use Command and 
 // Query pattern depends on your business logic
@@ -214,7 +214,7 @@ class CarSateManager {
   Future<List<Car>> getCarList() async {
     final query = CarListQuery(pageIndex: 0, orderNum: 2);
     final response =
-        await _mediator.pushAsync<CarListQuery, CarListResponse>(query);
+        await _mediator.pushAsync(query);
     return response.cars;
   }
 
