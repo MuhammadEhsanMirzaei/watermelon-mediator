@@ -38,8 +38,9 @@ class Mediator {
   /// the [RequestModel].
   /// With only passing [RequestModel], to this method, the finding
   /// and calling the handler is on this method.
-  R push<T extends RequestModel, R>(T request) {
-    final requestHandler = _requestHandlerCast.getHandler<T>();
+  R push<R>(RequestModel<R> request) {
+    final type = request.runtimeType;
+    final requestHandler = _requestHandlerCast.getHandler(type);
     final response = requestHandler.handle(request);
     return response;
   }
@@ -48,9 +49,9 @@ class Mediator {
   /// handle method of the [RequestModel].
   /// With only passing [RequestModel], to this method, the finding
   /// and calling the handler is on this method.
-  Future<TResponse> pushAsync<TRequest extends RequestModel, TResponse>(
-      TRequest request) async {
-    final requestHandler = _requestHandlerCast.getHandler<TRequest>();
+  Future<R> pushAsync<R>(RequestModel<R> request) async {
+    final type = request.runtimeType;
+    final requestHandler = _requestHandlerCast.getHandler(type);
     final response = await requestHandler.handleAsync(request);
     return response;
   }
@@ -66,12 +67,11 @@ class Mediator {
   /// Assume you should ignore an API result depending on a condition
   /// status, with calling cancel, the API response never returns to
   /// your logic part.
-  CancelRequest
-      pushCompleter<TRequest extends RequestModel<TResponse>, TResponse>(
-          TRequest request,
-          RequestCompleterCallBack<TResponse> requestCompleter) {
-    final requestHandler = _requestHandlerCast.getHandler<TRequest>();
-    final streamController = StreamController<TResponse>();
+  CancelRequest pushCompleter<R>(
+      RequestModel<R> request, RequestCompleterCallBack<R> requestCompleter) {
+    final type = request.runtimeType;
+    final requestHandler = _requestHandlerCast.getHandler(type);
+    final streamController = StreamController<R>();
     streamController.stream.listen((response) {
       requestCompleter(response);
       streamController.close();
