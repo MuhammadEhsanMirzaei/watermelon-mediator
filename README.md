@@ -12,7 +12,7 @@ and CQRS pattern.
 this package 
 [Open this link](https://medium.com/@mr.muhammadehsan/list/flutter-54cee0b84d26)**
 
-![Water Melon Mediator Logo](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*M8g3cXJ0AAU27kM2j6QaBg.jpeg)
+![Water Melon Mediator Logo](/assets/images/water_melon_logo.jpg)
 
 ## Read First
 
@@ -111,7 +111,7 @@ The package has four main parts:
 
 ```dart
 final query = ExampleQuery();
-final response = await _mediator.pushAsync(query);  
+final response = await _mediator.pushAsync<ExampleQuery, ExampleResponse>(query);  
 // Or ExampleCommand, this naming back to you
 // about how you want to use Command and 
 // Query pattern depends on your business logic
@@ -214,7 +214,7 @@ class CarSateManager {
   Future<List<Car>> getCarList() async {
     final query = CarListQuery(pageIndex: 0, orderNum: 2);
     final response =
-        await _mediator.pushAsync(query);
+        await _mediator.pushAsync<CarListQuery, CarListResponse>(query);
     return response.cars;
   }
 

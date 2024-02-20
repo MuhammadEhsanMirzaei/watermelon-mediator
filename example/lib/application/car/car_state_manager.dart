@@ -2,6 +2,7 @@ import 'package:watermelon_mediator/watermelon_mediator.dart';
 
 import '../../domain/entities/car.dart';
 import '../../domain/use_case/car/get_car_list_query.dart';
+import '../../domain/use_case/car/get_car_list_response.dart';
 import '../car/query/add_car_command.dart';
 
 class CarSateManager {
@@ -9,7 +10,8 @@ class CarSateManager {
 
   Future<List<Car>> getTheListOfCars() async {
     final query = GetCarListQuery(pageIndex: 0, orderNum: 2);
-    final carResponse = await _mediator.pushAsync(query);
+    final carResponse =
+        await _mediator.pushAsync<GetCarListQuery, GetCarListResponse>(query);
     return carResponse.cars;
   }
 
