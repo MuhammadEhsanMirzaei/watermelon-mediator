@@ -9,9 +9,8 @@ class ExampleSateManager {
 
   Future<List<Car>> getTheListOfCars() async {
     final query = GetCarListQuery(pageIndex: 0, orderNum: 2);
-    final carList =
-        await _mediator.pushAsync<GetCarListQuery, List<Car>>(query);
-    return carList;
+    final carList = await _mediator.pushAsync(query);
+    return carList.cars;
   }
 
   void addCar(String name) {
